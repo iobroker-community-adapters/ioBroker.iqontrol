@@ -8,11 +8,10 @@ const source = fs.readFileSync(path.join(__dirname, '../admin/index_m.js'), 'utf
 const [handler] = source.match(/^async function save\(callback\)[\s\S]*?^}/m);
 const clock = './images/widgets/clock/clock_analog.html';
 
-async function saveForm(value, role = 'const', views = []) {
+function createForm(instance = 0, views = []) {
     const originalViews = JSON.parse(JSON.stringify(views));
-    const fields = value === undefined ? {} : { panelBackgroundURLCommonRole: role, panelBackgroundURLValue: value };
+    let fields;
     const downloads = [];
-    const saved = [];
     function $(selector) {
         if (selector === '.value') return { each: fn => Object.keys(fields).forEach(id => fn.call({ id })) };
         if (selector === '<meta name="widget-datapoint">') {
@@ -32,7 +31,7 @@ async function saveForm(value, role = 'const', views = []) {
         toolbar: [],
         lists: [],
         version: 1,
-        instance: 0,
+        instance,
         udef: 'undefined',
         optionsLayoutDefaultIcons: {},
         optionsLayoutDefaultSymbols: {},
@@ -48,15 +47,27 @@ async function saveForm(value, role = 'const', views = []) {
     };
     // The host page already owns this global constant.
     const save = vm.runInNewContext(`const query = {};\n${handler}\nsave`, context);
-    await save(obj => saved.push(obj));
-    assert.equal(saved.length, 1);
-    assert.equal(saved[0].panelBackgroundURLValue, value);
-    assert.equal(saved[0].panelBackgroundURLCommonRole, fields.panelBackgroundURLCommonRole);
-    assert.deepEqual(saved[0].views, originalViews);
-    return { downloads, ids: Array.from(saved[0].widgetsDatapoints, point => point.id) };
+    return async (value, role = 'const') => {
+        fields = value === undefined ? {} : { panelBackgroundURLCommonRole: role, panelBackgroundURLValue: value };
+        const saved = [];
+        downloads.length = 0;
+        await save(obj => saved.push(obj));
+        assert.equal(saved.length, 1);
+        assert.equal(saved[0].panelBackgroundURLValue, value);
+        assert.equal(saved[0].panelBackgroundURLCommonRole, fields.panelBackgroundURLCommonRole);
+        assert.deepEqual(saved[0].views, originalViews);
+        return { downloads: downloads.slice(), ids: Array.from(saved[0].widgetsDatapoints, point => point.id) };
+    };
 }
 
-it('saves a built-in panel widget without a query string', async () => {
+it('clears widget parameters on repeated saves across two forms', async () => {
+    const saveForm = createForm();
+    const other = createForm(1);
+    assert.deepEqual((await saveForm(`${clock}?key=first`)).ids, ['first']);
+    assert.deepEqual((await other(`${clock}?key=second`)).ids, ['second']);
+    assert.deepEqual((await saveForm('./../iqontrol.meta/userimages/userwidgets/custom.html?key=new')).ids, ['new']);
+    assert.deepEqual((await saveForm('./images/plain.png')).ids, []);
+    assert.deepEqual((await saveForm('')).ids, []);
     assert.deepEqual(await saveForm(clock), {
         downloads: [['/widgets/clock/clock_analog.html', 'builtin']],
         ids: ['default'],
@@ -67,7 +78,7 @@ it('keeps panel and legacy device widget parameters separate', async () => {
     const state = { state: 'BACKGROUND_URL', commonRole: 'const', value: `${clock}?key=device` };
     const views = [{ devices: [{ states: [state] }] }];
     const panel = './../iqontrol.meta/userimages/userwidgets/custom.html?key=panel';
-    assert.deepEqual(await saveForm(panel, 'const', views), {
+    assert.deepEqual(await createForm(0, views)(panel), {
         downloads: [['/widgets/clock/clock_analog.html', 'builtin'], ['/userwidgets/custom.html', 'user']],
         ids: ['device', 'panel'],
     });
@@ -75,10 +86,11 @@ it('keeps panel and legacy device widget parameters separate', async () => {
 
 it('preserves older views without panel fields or device states', async () => {
     const views = [{ commonName: 'old', devices: [{}] }];
-    assert.deepEqual(await saveForm(undefined, undefined, views), { downloads: [], ids: [] });
+    assert.deepEqual(await createForm(0, views)(), { downloads: [], ids: [] });
 });
 
 it('skips widget loading for empty, ordinary and dynamic backgrounds', async () => {
+    const saveForm = createForm();
     for (const [value, role] of [['', 'const'], ['./images/plain.png', 'const'], [clock, 'state']]) {
         assert.deepEqual(await saveForm(value, role), { downloads: [], ids: [] });
     }
