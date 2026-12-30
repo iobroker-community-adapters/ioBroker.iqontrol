@@ -2232,6 +2232,7 @@ This adapter would not have been possible without the great work of @o0Shojo0o (
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (@Voodoo2man) Fixed missing channels above popup and connection states.
 - (@GermanBluefox) Refactoring
 - (@GermanBluefox) Repository checker issues have been fixed (#566)
 - (@GermanBluefox) node.js 26 has been added to the test matrix (#566)

@@ -658,6 +658,19 @@ class Iqontrol extends utils.Adapter {
 
     //++++++++++ INFO ++++++++++
     async createInfoConnection() {
+        await this.ensureParentChannel('info', {
+            en: 'Information',
+            de: 'Informationen',
+            ru: 'Информация',
+            pt: 'Informações',
+            nl: 'Informatie',
+            fr: 'Informations',
+            it: 'Informazioni',
+            es: 'Información',
+            pl: 'Informacje',
+            uk: 'Інформація',
+            'zh-cn': '信息',
+        });
         await this.createOrUpdateObject(
             'info.connection',
             { type: 'state' },
@@ -687,6 +700,19 @@ class Iqontrol extends utils.Adapter {
 
     //++++++++++ POPUP ++++++++++
     async createPopup() {
+        await this.ensureParentChannel('Popup', {
+            en: 'Popup messages',
+            de: 'Popup-Nachrichten',
+            ru: 'Всплывающие сообщения',
+            pt: 'Mensagens pop-up',
+            nl: 'Pop-upberichten',
+            fr: 'Messages contextuels',
+            it: 'Messaggi popup',
+            es: 'Mensajes emergentes',
+            pl: 'Wiadomości wyskakujące',
+            uk: 'Спливаючі повідомлення',
+            'zh-cn': '弹出消息',
+        });
         await this.createOrUpdateObject(
             'Popup.Message',
             { type: 'state' },
@@ -3252,6 +3278,12 @@ class Iqontrol extends utils.Adapter {
     }
 
     //++++++++++ OBJECT AND STATES-FUNCTIONS ++++++++++
+    async ensureParentChannel(id, name) {
+        await this.setObjectNotExistsAsync(id, { type: 'channel', common: { name }, native: {} });
+        // Keep the channel during the unused-object cleanup, even if it already existed.
+        createdObjects.push(id);
+    }
+
     async createOrUpdateObject(objId, rootOptions, commonOptions, nativeOptions, setValue, ack) {
         if (!objId) {
             return;
