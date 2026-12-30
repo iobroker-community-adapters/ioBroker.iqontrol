@@ -2232,6 +2232,7 @@ This adapter would not have been possible without the great work of @o0Shojo0o (
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 - (@GermanBluefox) Refactoring
 - (@gitchw) Fixed saving settings when a widget is used as the global panel background (#536)
 - (@GermanBluefox) Repository checker issues have been fixed (#566)
