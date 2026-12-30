@@ -16728,6 +16728,7 @@ async function save(callback) {
         var value = $('#panelBackgroundURLValue').val();
         var filename = null;
         var path = null;
+        let query = null;
         if (value.indexOf('./images/widgets/') == 0) {
             filename = value.slice(8, value.lastIndexOf('?') == -1 ? value.length : value.lastIndexOf('?'));
             path = imagePath;
