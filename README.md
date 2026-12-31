@@ -2303,7 +2303,7 @@ This adapter would not have been possible without the great work of @o0Shojo0o (
 
 MIT License
 
-Copyright (c) 2024-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
+Copyright (c) 2024-2027 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2019-2023 Sebastian Bormann
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
