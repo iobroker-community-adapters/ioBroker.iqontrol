@@ -967,7 +967,7 @@
     "Select Source": "选择来源",
     "Select View to edit": "选择被编辑的显示页面",
     "Select a Preset (this will overwrite all icon-settings below):": "选择一个预设（这将覆盖下面的所有图标设置）：",
-    "Select all": "选择全部",
+    "Select all": "全选",
     "Select device": "选择设备",
     "Select device ID from ioBroker-Object-Tree:": "从ioBroker对象中选择设备：",
     "Select file to upload": "选择上传的文件",
