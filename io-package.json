@@ -4,17 +4,17 @@
         "version": "3.1.0",
         "news": {
             "3.1.0": {
-                "en": "Some polish translations have been adapted\nAdapter requires node.js >= 22 now\nAdapter requires admin >= 7.7.22 now\nAdapter requires js-controller >= 6.0.11 now",
-                "de": "Einige polnische Texte wurden angepasst\nAdapter benötigt jetzt node.js >= 22\nAdapter benötigt jetzt admin >= 7.7.22\nAdapter benötigt jetzt JS-Controller >= 6.0.11",
-                "ru": "Некоторые польские переводы были адаптированы\nТеперь для адаптера требуется файл node.js >= 22\nДля адаптера теперь требуется администратор >= 7.7.22\nТеперь для адаптера требуется js-контроллер >= 6.0.11",
-                "pt": "Algumas traduções polacas foram adaptadas\nO adaptador exige node.js >= 2\nAgora o adaptador exige admin >= 7.7.2\nO adaptador exige js-controller >= 6.0.11",
-                "nl": "Sommige Poolse vertalingen zijn aangepast\nVoor de adapter is nu node.js >= 22 nodig\nAdapter vereist nu admin >= 7.7.22\nVoor de adapter is nu een js-controller >= 6.0.11 nodig",
-                "fr": "Certaines traductions polonaises ont été adaptées\nAdapter nécessite node.js >= 22\nAdapter nécessite admin >= 7.7.22\nAdapter nécessite JS-Controller >= 6.0.11",
-                "it": "Alcune traduzioni polacche sono adattate\nAdapter richiede node.js =2 ora\nAdapter richiede admin >= 7.7.2 ora\nAdapter richiede js-controller >= 6.0.11 ora",
-                "es": "Se han adaptado algunas traducciones al polaco\nEl adaptador necesita node.js >= 22 ahora\nEl adaptador necesita admin >= 7.7.22 ahora\nEl adaptador ahora requiere js-controller >= 6.0.11",
-                "pl": "Niektóre polskie tłumaczenia zostały dostosowane\nAdapter wymaga teraz node.js >= 22\nAdapter wymaga administratora >= 7.7.22 teraz\nAdapter wymaga kontrolera js->= 6.0.11 teraz",
-                "uk": "Деякі польські переклади були адаптовані\nАдаптер вимагає node.js >= 22 зараз\nАдаптер вимагає адміністратора >= 7.7.22 зараз\nАдаптер вимагає js-контролера >= 6.0.11 зараз",
-                "zh-cn": "一些波兰语译本已改编\n适配器现在需要 node.js >= 22\n适配器现在需要管理员 >= 7.7.22\n适配器现在需要 js-controller >= 6.0.11"
+                "en": "Some Polish translations have been adapted\nAdapter requires node.js >= 22 now\nAdapter requires admin >= 7.7.22 now\nAdapter requires js-controller >= 6.0.11 now",
+                "de": "Einige polnische Übersetzungen wurden angepasst\nAdapter benötigt jetzt node.js >= 22\nAdapter benötigt jetzt admin >= 7.7.22\nAdapter benötigt jetzt js-controller >= 6.0.11",
+                "ru": "Некоторые польские переводы исправлены\nТеперь драйверу требуется node.js >= 22\nТеперь драйверу требуется admin >= 7.7.22\nТеперь драйверу требуется js-controller >= 6.0.11",
+                "pt": "Algumas traduções para o polonês foram ajustadas\nO adaptador agora requer node.js >= 22\nO adaptador agora requer admin >= 7.7.22\nO adaptador agora requer js-controller >= 6.0.11",
+                "nl": "Enkele Poolse vertalingen zijn aangepast\nAdapter vereist nu node.js >= 22\nAdapter vereist nu admin >= 7.7.22\nAdapter vereist nu js-controller >= 6.0.11",
+                "fr": "Certaines traductions polonaises ont été adaptées\nL'adaptateur nécessite désormais node.js >= 22\nL'adaptateur nécessite désormais admin >= 7.7.22\nL'adaptateur nécessite désormais js-controller >= 6.0.11",
+                "it": "Alcune traduzioni polacche sono state adattate\nL'adattatore ora richiede node.js >= 22\nL'adattatore ora richiede admin >= 7.7.22\nL'adattatore ora richiede js-controller >= 6.0.11",
+                "es": "Se han adaptado algunas traducciones al polaco\nEl adaptador ahora requiere node.js >= 22\nEl adaptador ahora requiere admin >= 7.7.22\nEl adaptador ahora requiere js-controller >= 6.0.11",
+                "pl": "Dostosowano niektóre polskie tłumaczenia\nAdapter wymaga teraz node.js >= 22\nAdapter wymaga teraz admin >= 7.7.22\nAdapter wymaga teraz js-controller >= 6.0.11",
+                "uk": "Деякі польські переклади виправлено\nТепер адаптер потребує node.js >= 22\nТепер адаптер потребує admin >= 7.7.22\nТепер адаптер потребує js-controller >= 6.0.11",
+                "zh-cn": "调整了部分波兰语翻译\n适配器现在需要 node.js >= 22\n适配器现在需要 admin >= 7.7.22\n适配器现在需要 js-controller >= 6.0.11"
             },
             "3.0.0": {
                 "en": "Adapter has been moved to iobroker-community-adapter organisation.\nAdapter requires js-controller 5, admin 6 and node.js 20 now.\nDependencies have been updated.",
@@ -103,19 +103,21 @@
             "it": "iQontrol Vis",
             "es": "iQontrol Vis",
             "pl": "iQontrol Vis",
+            "uk": "iQontrol Vis",
             "zh-cn": "iQontrol Vis"
         },
         "desc": {
             "en": "Fast Web-App for Visualization",
             "de": "Schnelle Web-App zur Visualisierung",
             "ru": "Быстрое веб-приложение для визуализации",
-            "pt": "Fast Web-App para visualização",
+            "pt": "Aplicativo web rápido para visualização",
             "nl": "Snelle web-app voor visualisatie",
-            "fr": "Web-App rapide pour la visualisation",
-            "it": "App Web veloce per visualizzazione",
-            "es": "Rápida aplicación web para visualización",
+            "fr": "Application web rapide pour la visualisation",
+            "it": "App web veloce per la visualizzazione",
+            "es": "Aplicación web rápida para visualización",
             "pl": "Szybka aplikacja internetowa do wizualizacji",
-            "zh-cn": "用于可视化的快速Web应用程序"
+            "uk": "Швидкий вебзастосунок для візуалізації",
+            "zh-cn": "用于可视化的快速 Web 应用"
         },
         "authors": [
             "Sebastian Bormann <sebastian@bormann.net>",

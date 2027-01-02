@@ -2238,10 +2238,11 @@ This adapter would not have been possible without the great work of @o0Shojo0o (
 - (@GermanBluefox) Repository checker issues have been fixed (#566)
 - (@GermanBluefox) node.js 26 has been added to the test matrix (#566)
 - (@MountainMan22) Fixed page reload on iOS Safari when opening a dialog for the first time (popups no longer use history hash) (#584)
+- (@Apollon77) Revised all texts and the translations
 
 ### 3.1.0 (2026-09-20)
 
-- (mguc) Some polish translations have been adapted
+- (mguc) Some Polish translations have been adapted
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now
 - (copilot) Adapter requires js-controller >= 6.0.11 now
